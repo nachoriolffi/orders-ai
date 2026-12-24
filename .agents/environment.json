@@ -1,0 +1,13 @@
+{
+  "install": "([ -d api/.venv ] || python3 -m venv api/.venv) && api/.venv/bin/pip install -q --upgrade pip && api/.venv/bin/pip install -q -r api/requirements.txt && (if [ -f web/package-lock.json ]; then npm --prefix web ci --no-audit --no-fund; else npm --prefix web install --no-audit --no-fund; fi)",
+  "terminals": [
+    {
+      "name": "api",
+      "command": "cd api && .venv/bin/uvicorn main:app --reload --port 8000"
+    },
+    {
+      "name": "web",
+      "command": "npm --prefix web run dev"
+    }
+  ]
+}
