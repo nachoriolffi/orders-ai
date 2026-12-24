@@ -1,5 +1,5 @@
 fastapi
 uvicorn
 python-multipart
-anthropic
+google-genai
 python-dotenv
